@@ -47,6 +47,8 @@ const Login = () => {
         />
         <button type="submit" className="auth-button">Login</button>
           <Link to="/">Register</Link>
+          <Link to="/forgot-password">forgot-password</Link>
+
 
       </form>
       {message && <p className={`auth-message ${message.includes("success") ? "success" : "error"}`}>{message}</p>}
