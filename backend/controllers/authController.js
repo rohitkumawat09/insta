@@ -94,8 +94,8 @@ export const login = async (req, res) => {
     await user.save();
     console.log("Refresh token saved in DB");
 
-    res.cookie("accessToken", accessToken, { httpOnly: true, sameSite: "lax", secure: false, maxAge: 15*60*1000 });
-    res.cookie("refreshToken", refreshToken, { httpOnly: true, sameSite: "lax", secure: false, maxAge: 7*24*60*60*1000 });
+    res.cookie("accessToken", accessToken, { httpOnly: true, sameSite: "None", secure: false, maxAge: 15*60*1000 });
+    res.cookie("refreshToken", refreshToken, { httpOnly: true, sameSite: "None", secure: false, maxAge: 7*24*60*60*1000 });
     console.log("Cookies set");
 
     res.json({ success: true, message: "Login successful", user: { name: user.name, email: user.email } });
@@ -135,8 +135,8 @@ export const refreshToken = async (req, res) => {
     await user.save();
     console.log("New tokens saved in DB");
 
-    res.cookie("accessToken", accessToken, { httpOnly: true, sameSite: "lax" });
-    res.cookie("refreshToken", newRefresh, { httpOnly: true, sameSite: "lax" });
+    res.cookie("accessToken", accessToken, { httpOnly: true, sameSite: "None" });
+    res.cookie("refreshToken", newRefresh, { httpOnly: true, sameSite: "None" });
     console.log("New cookies set");
 
     res.json({ accessToken });
@@ -164,8 +164,8 @@ export const logout = async (req, res) => {
     }
   }
 
-  res.clearCookie("accessToken", { httpOnly: true, sameSite: "lax" });
-  res.clearCookie("refreshToken", { httpOnly: true, sameSite: "lax" });
+  res.clearCookie("accessToken", { httpOnly: true, sameSite: "None" });
+  res.clearCookie("refreshToken", { httpOnly: true, sameSite: "None" });
   console.log("Cookies cleared on logout");
 
   res.json({ message: "Logged out" });
